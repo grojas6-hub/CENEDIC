@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOLIST</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div id="seccion-auth" class="contenedor-auth">
+        <div id="form-login">
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="login-usuario" placeholder="Usuario">
+            <input type="password" id="login-contrasena" placeholder="Contraseña">
+            <button onclick="iniciarSesion()">Ingresar</button>
+            <p style="text-align: center; font-size: 13px; color: #94a3b8;">
+                ¿No tienes cuenta? <button class="btn-enlace" onclick="conmutarFormularios(true)">Regístrate aquí</button>
+            </p>
+        </div>
+
+        <div id="form-registro" class="oculto">
+            <h2>Crear Cuenta</h2>
+            <input type="text" id="registro-usuario" placeholder="Nuevo Usuario">
+            <input type="password" id="registro-contrasena" placeholder="Contraseña">
+            <button onclick="registrarUsuario()">Registrarse</button>
+            <p style="text-align: center; font-size: 13px; color: #94a3b8;">
+                ¿Ya tienes cuenta? <button class="btn-enlace" onclick="conmutarFormularios(false)">Inicia sesión</button>
+            </p>
+        </div>
+    </div>
+
+    <div id="seccion-app" class="contenedor-app oculto">
+        <div class="encabezado-usuario">
+            <span>Bienvenido, <strong id="nombre-usuario-activo"></strong></span>
+            <button onclick="cerrarSesion()" style="width: auto; margin: 0; padding: 6px 12px; background-color: #475569;">Cerrar Sesión</button>
+        </div>
+
+        <h1>LISTA DE TAREAS</h1>
+
+        <input type="text" id="tarea" placeholder="Escribe una nueva tarea...">
+        <button onclick="agregar()">AGREGAR TAREA</button>
+
+        <ul id="lista"></ul>
+    </div>
+
+    <img src="icono.png" alt="Logo de la app" class="logo-app">
+
+    <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker
+                .register("service-worker.js")
+                .then(function () {
+                    console.log("Service Worker activado");
+                })
+                .catch(function(error) {
+                    console.log("Error:", error);
+                });
+        }
+    </script>
+</body>
+</html>
